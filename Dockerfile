@@ -10,11 +10,11 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 
 # Expose port
-EXPOSE 5555
+EXPOSE 80
 
 # Health check
 HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
-  CMD python -c "import requests; requests.get('http://localhost:5555/health')" || exit 1
+  CMD python -c "import requests; requests.get('http://localhost:80/health')" || exit 1
 
 # Run the API
 CMD ["python", "api.py"]
